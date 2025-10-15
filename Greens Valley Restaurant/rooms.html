@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms | Greens Valley Restaurant & Hotel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <h1 class="logo">Greens Valley</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="rooms.html" class="active">Rooms</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="bookings.html">Bookings</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero rooms-hero">
+    <div class="hero-text">
+      <h2>Our Rooms & Suites</h2>
+      <p>Luxury, comfort, and peace — stay the Greens Valley way.</p>
+    </div>
+  </section>
+
+  <!-- ===== ROOMS SECTION ===== -->
+  <section class="rooms-section container">
+    <h2>Choose Your Stay</h2>
+    <p>From elegant standard rooms to spacious suites, each designed for your comfort and relaxation.</p>
+
+    <div class="rooms-grid">
+
+      <div class="room-card">
+        <img src="images/standard-room.jpg" alt="Standard Room">
+        <h3>Standard Room</h3>
+        <p>Cozy and affordable, featuring a queen bed, private bathroom, and free Wi-Fi.</p>
+        <span>KES 6,500 / Night</span>
+        <a href="#booking-form" class="btn">Book Now</a>
+      </div>
+
+      <div class="room-card">
+        <img src="images/deluxe-room.jpg" alt="Deluxe Room">
+        <h3>Deluxe Room</h3>
+        <p>Spacious comfort with a balcony view, flat-screen TV, and air conditioning.</p>
+        <span>KES 8,500 / Night</span>
+        <a href="#booking-form" class="btn">Book Now</a>
+      </div>
+
+      <div class="room-card">
+        <img src="images/executive-suite.jpg" alt="Executive Suite">
+        <h3>Executive Suite</h3>
+        <p>Perfect for business or leisure — includes a lounge area and complimentary breakfast.</p>
+        <span>KES 12,000 / Night</span>
+        <a href="#booking-form" class="btn">Book Now</a>
+      </div>
+
+      <div class="room-card">
+        <img src="images/family-room.jpg" alt="Family Room">
+        <h3>Family Room</h3>
+        <p>Ideal for families or groups, with two double beds and a private balcony.</p>
+        <span>KES 10,000 / Night</span>
+        <a href="#booking-form" class="btn">Book Now</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== AMENITIES SECTION ===== -->
+  <section class="amenities">
+    <h2>Room Amenities</h2>
+    <div class="amenities-grid">
+      <div class="amenity">🛏️ <p>Comfortable Beds</p></div>
+      <div class="amenity">📶 <p>Free Wi-Fi</p></div>
+      <div class="amenity">🍽️ <p>Room Service</p></div>
+      <div class="amenity">🧺 <p>Laundry Service</p></div>
+      <div class="amenity">🏊 <p>Access to Swimming Pool</p></div>
+      <div class="amenity">🚗 <p>Free Parking</p></div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING FORM SECTION ===== -->
+  <section class="booking-form-section container" id="booking-form">
+    <h2>Book Your Stay</h2>
+    <p>Fill out the form below to reserve your room at Greens Valley Restaurant & Hotel.</p>
+
+    <form action="https://formspree.io/f/mpwykdwl" method="POST" class="booking-form">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="+254..." required>
+
+      <label for="room-type">Room Type:</label>
+      <select id="room-type" name="room-type" required>
+        <option value="">-- Select Room Type --</option>
+        <option value="Standard Room">Standard Room</option>
+        <option value="Deluxe Room">Deluxe Room</option>
+        <option value="Executive Suite">Executive Suite</option>
+        <option value="Family Room">Family Room</option>
+      </select>
+
+      <label for="checkin">Check-in Date:</label>
+      <input type="date" id="checkin" name="checkin" required>
+
+      <label for="checkout">Check-out Date:</label>
+      <input type="date" id="checkout" name="checkout" required>
+
+      <label for="message">Special Requests:</label>
+      <textarea id="message" name="message" placeholder="Any additional requests..." rows="4"></textarea>
+
+      <button type="submit" class="btn">Submit Booking</button>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Greens Valley Restaurant & Hotel | All Rights Reserved</p>
+      <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X (Twitter)</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </footer><!-- ===== SUCCESS MESSAGE SCRIPT ===== -->
+<script>
+  const form = document.querySelector(".booking-form");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // stop form from reloading the page
+
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: form.method,
+      body: formData,
+      headers: { Accept: "application/json" },
+    });
+
+    if (response.ok) {
+      // Clear form and show success message
+      form.reset();
+      alert("✅ Your booking has been sent successfully! We’ll contact you shortly.");
+    } else {
+      alert("❌ Oops! There was a problem sending your booking. Please try again.");
+    }
+  });
+</script>
+</body>
+</html>

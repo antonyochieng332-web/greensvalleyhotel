@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookings | Greens Valley Restaurant & Hotel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <h1 class="logo">Greens Valley</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="bookings.html" class="active">Bookings</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero bookings-hero">
+    <div class="hero-text">
+      <h2>Book Your Stay or Event</h2>
+      <p>Enjoy Greens Valley’s comfort and hospitality — reserve online today!</p>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING FORM ===== -->
+  <section class="booking-section container">
+    <h2>Reservation Form</h2>
+    <p>Fill in your details below to reserve a room, swimming lesson, or pool party.</p>
+
+    <form class="booking-form" action="https://formspree.io/f/mpwykdwl" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+254 712 345 678" required>
+      </div>
+
+      <div class="form-group">
+        <label for="booking-type">Booking Type</label>
+        <select id="booking-type" name="booking-type" required>
+          <option value="">-- Select Type --</option>
+          <option value="room">Hotel Room</option>
+          <option value="pool-party">Swimming Pool Party</option>
+          <option value="swimming-lesson">Swimming Lesson</option>
+          <option value="restaurant">Restaurant Reservation</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="checkin">Check-In / Event Date</label>
+        <input type="date" id="checkin" name="checkin" required>
+      </div>
+
+      <div class="form-group">
+        <label for="checkout">Check-Out (if applicable)</label>
+        <input type="date" id="checkout" name="checkout">
+      </div>
+
+      <div class="form-group">
+        <label for="guests">Number of Guests</label>
+        <input type="number" id="guests" name="guests" min="1" placeholder="e.g. 2">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Special Requests</label>
+        <textarea id="message" name="message" rows="4" placeholder="Any additional details or preferences..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Submit Booking</button>
+    </form>
+  </section>
+
+  <!-- ===== PAYMENT INFO ===== -->
+  <section class="payment-info">
+    <h2>Payment Options</h2>
+    <p>We accept secure online payments through:</p>
+    <ul>
+      <li>✅ M-Pesa Paybill: <strong>123456</strong></li>
+      <li>✅ Visa / Mastercard</li>
+      <li>✅ PayPal</li>
+    </ul>
+    <p>After submitting your booking, you’ll receive a confirmation email or SMS with payment instructions.</p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Greens Valley Restaurant & Hotel | All Rights Reserved</p>
+      <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X (Twitter)</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SUCCESS MESSAGE SCRIPT ===== -->
+  <script>
+    const form = document.querySelector(".booking-form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        form.reset();
+        alert("✅ Your booking has been submitted successfully! We’ll contact you soon.");
+      } else {
+        alert("❌ Something went wrong. Please try again later.");
+      }
+    });
+  </script>
+</body>
+</html>

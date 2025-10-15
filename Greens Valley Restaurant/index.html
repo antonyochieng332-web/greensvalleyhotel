@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greens Valley Restaurant | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <h1 class="logo">Greens Valley</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="bookings.html">Bookings</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Welcome to Greens Valley Restaurant & Hotel</h2>
+      <p>Experience fine dining, luxury accommodation, and unforgettable memories in nature’s embrace.</p>
+      <a href="bookings.html" class="btn">Book Now</a>
+    </div>
+  </section>
+
+  <!-- ===== QUICK BOOKING FORM ===== -->
+  <section class="booking">
+    <h2>Quick Room Booking</h2>
+    <form action="https://formspree.io/f/mpwykdwl" method="POST" class="booking-form" id="quickBookingForm">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="date" name="checkin" placeholder="Check-in Date" required>
+      <input type="date" name="checkout" placeholder="Check-out Date" required>
+      <button type="submit" class="btn">Reserve</button>
+    </form>
+  </section>
+
+  <!-- ===== RESTAURANT SECTION ===== -->
+  <section class="restaurant">
+    <h2>Our Restaurant</h2>
+    <p>Enjoy mouth-watering dishes prepared with the freshest ingredients from our organic gardens.</p>
+    <a href="menu.html" class="btn">View Menu</a>
+  </section>
+
+  <!-- ===== SWIMMING POOL ===== -->
+  <section class="pool">
+    <h2>Swimming Pool & Events</h2>
+    <div class="pool-grid">
+      <div class="pool-card">
+        <h3>Pool Parties</h3>
+        <p>Book your dream pool party with food, music, and drinks included.</p>
+        <a href="bookings.html" class="btn">Book Party</a>
+      </div>
+      <div class="pool-card">
+        <h3>Swimming Lessons</h3>
+        <p>Learn to swim safely with professional instructors – kids and adults welcome!</p>
+        <a href="bookings.html" class="btn">Enroll Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <h2>What Our Guests Say</h2>
+    <div class="testimonial-container">
+      <div class="testimonial">
+        <p>“The rooms were spotless and the meals divine! Highly recommend.”</p>
+        <h4>- Sarah N.</h4>
+      </div>
+      <div class="testimonial">
+        <p>“Perfect spot for family vacations. The pool and service were top-notch.”</p>
+        <h4>- Kevin O.</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT + MAP ===== -->
+  <section class="contact">
+    <h2>Find Us</h2>
+    <p>Greens Valley Restaurant & Hotel, Kisumu, Kenya</p>
+    <div class="map">
+      <iframe src="https://www.google.com/maps?q=Kisumu,+Kenya&output=embed" width="100%" height="300" style="border:0;" allowfullscreen=""></iframe>
+    </div>
+  </section>
+
+  <!-- ===== Contact & Reviews Section ===== -->
+  <section class="contact-reviews" id="contact">
+    <div class="container">
+      <h2>Contact & Reviews</h2>
+      <div class="contact-review-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p><strong>Phone:</strong> <a href="tel:+254757598941">+254 757 598 941</a></p>
+          <p><strong>Email:</strong> <a href="mailto:antonyochieng332@gmail.com">antonyochieng332@gmail.com</a></p>
+          <p><strong>Location:</strong> Greens Valley Restaurant, Kenya</p>
+          <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+          </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="review-form">
+          <h3>Leave Us a Review</h3>
+          <form id="reviewForm">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label>Rating</label>
+            <div class="star-rating">
+              <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars">★</label>
+              <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+              <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+              <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+              <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+            </div>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your review..." required></textarea>
+
+            <button type="submit" class="btn">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Display Submitted Reviews -->
+  <div id="reviewsList" class="reviews-list">
+    <h3>What Our Customers Say</h3>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Greens Valley Restaurant & Hotel | All Rights Reserved</p>
+      <div class="social-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X (Twitter)</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Review Script ===== -->
+  <script>
+    // Handle review submission
+    document.getElementById("reviewForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+      const rating = document.querySelector('input[name="rating"]:checked');
+
+      if (!rating) {
+        alert("Please select a star rating!");
+        return;
+      }
+
+      const reviewContainer = document.createElement("div");
+      reviewContainer.classList.add("review");
+
+      let stars = "";
+      for (let i = 0; i < rating.value; i++) stars += "★";
+
+      reviewContainer.innerHTML = `
+        <h4>${name}</h4>
+        <p class="stars">${stars}</p>
+        <p>${message}</p>
+        <hr>
+      `;
+
+      document.getElementById("reviewsList").prepend(reviewContainer);
+      document.getElementById("reviewForm").reset();
+      alert("Thank you for your review, " + name + "!");
+    });
+
+    // ===== Quick Booking Form Submission =====
+    const quickForm = document.getElementById('quickBookingForm');
+    quickForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = new FormData(quickForm);
+      fetch(quickForm.action, {
+        method: quickForm.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          alert('✅ Thank you! Your reservation request has been sent successfully.');
+          quickForm.reset();
+        } else {
+          alert('❌ Something went wrong. Please try again.');
+        }
+      }).catch(() => {
+        alert('⚠️ Network error. Please try again later.');
+      });
+    });
+  </script>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/254757598941" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon" style="width:35px;">
+  </a>
+
+</body>
+</html>
